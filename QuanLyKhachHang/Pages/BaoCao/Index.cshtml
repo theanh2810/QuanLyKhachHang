@@ -1,0 +1,332 @@
+﻿@page
+@model QuanLyKhachHang.Pages.BaoCao.IndexModel
+@{
+}
+<div class="custom-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Quản lý khách hàng</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <ul class="nav nav-tabs custom-navtabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="baoCao" data-bs-toggle="tab" data-bs-target="#tabBaoCao" type="button" role="tab" aria-controls="home" aria-selected="true">Báo cáo<span class="count-file" id="countBaoCao"></span></button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="baoCaoChuaPhanHoi" data-bs-toggle="tab" data-bs-target="#tabBaoCaoChuaPH" type="button" role="tab" aria-controls="home" aria-selected="true">Báo cáo chưa phản hồi<span class="count-file" id="countBaoCaoChuaPhanHoi"></span></button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="baoCaoDaPhanHoi" data-bs-toggle="tab" data-bs-target="#tabBaoCaoDaPH" type="button" role="tab" aria-controls="home" aria-selected="true">Báo cáo đã phản hồi<span class="count-file" id="countBaoCaoDaPhanHoi"></span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="tabBaoCao" role="tabpanel" aria-labelledby="home-tab">
+                <div style="width:100%; margin:0 auto;">
+                    <table id="dataTableBaoCao" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Stt</th>
+                                <th>Tên hợp đồng</th>
+                                <th>Nội dung</th>
+                                <th>Ngày báo cáo</th>
+                                <th>Người báo cáo</th>
+                                <th>Chức năng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabBaoCaoChuaPH" role="tabpanel" aria-labelledby="home-tab">
+                <div style="width:100%; margin:0 auto;">
+                    <table id="dataTableBaoCaoChuaPhanHoi" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Stt</th>
+                                <th>Tên hợp đồng</th>
+                                <th>Nội dung</th>
+                                <th>Ngày báo cáo</th>
+                                <th>Người báo cáo</th>
+                                <th>Chức năng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabBaoCaoDaPH" role="tabpanel" aria-labelledby="home-tab">
+                <div style="width:100%; margin:0 auto;">
+                    <table id="dataTableBaoCaoDaPhanHoi" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Stt</th>
+                                <th>Tên hợp đồng</th>
+                                <th>Nội dung</th>
+                                <th>Ngày phản hồi</th>
+                                <th>Chức năng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@*Modal hiển thị danh sách tệp*@
+<div class="modal fade" id="modalListFileBaoCao" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialogDN" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Danh sách tệp đính kèm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="titleTable area-button area-button-hd">
+                    <div class="filter-datatable">
+                    </div>
+                    <div class="group-button-action">
+                        @* <button type="button" id="download-all" class="btn btn-success" data-toggle="modal">Tải tệp</button> *@
+                    </div>
+                </div>
+                <table id="dataTable-FileBaoCao" class="table-border row-border compact dataTable data-tableCustom">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên tệp</th>
+                            <th>Tệp đính kèm</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Modal hiển thị danh sách tệp ý kiến*@
+<div class="modal fade" id="modalListFileYKien" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialogDN" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Danh sách tệp đính kèm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="titleTable area-button area-button-hd">
+                    <div class="filter-datatable">
+                    </div>
+                    <div class="group-button-action">
+                        @* <button type="button" id="download-all" class="btn btn-success" data-toggle="modal">Tải tệp</button> *@
+                    </div>
+                </div>
+                <table id="dataTableFileYKienPhanHoi" class="table-border row-border compact dataTable data-tableCustom">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên tệp</th>
+                            <th>Tệp đính kèm</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal add ý kiến tổng -->
+<div class="modal fade" id="modalThemMoiYKienPhanHoi" role="dialog">
+    <div class="modal-dialog modal-dialogDN" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="">Thêm mới ý kiến</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <input id="maBaoCao" type="hidden" />
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 form-group">
+                        <label for="tenTapChiAdd" class="editor-label">Nội dung<span class="red-text"> *</span></label>
+                        <textarea class="form-control" id="noiDungBaoCao"></textarea>
+                    </div>
+                    <div class="group-button">
+                        <h5></h5>
+                        <label for="nhaXuatBanAdd" class="editor-label">Tệp đính kèm<span class="red-text"></span></label>
+                        <div class="group-button-action btn-add-file">
+                            <ul id="ul-fileYKien" class="cus-add-file add-file-modal"></ul>
+                            <button type="button" class="btn btn-outline-blue" id="btn-AddFileYKien">Chọn tệp</button>
+                            <span class="dinhDang-file">.pdf | .docx | .xlsx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btnHuyThemMoiLichSuSauBenh">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btnYKien">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal add ý kiến từng cá nhân-->
+<div class="modal fade" id="modalThemMoiYKienChuaPhanHoi" role="dialog">
+    <div class="modal-dialog modal-dialogDN" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="">Thêm mới ý kiến</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <input id="maBaoCaoChuaPhanHoi" type="hidden" />
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 form-group">
+                        <label for="tenTapChiAdd" class="editor-label">Nội dung<span class="red-text"> *</span></label>
+                        <textarea class="form-control" id="noiDungBaoCaoChuaPhanHoi"></textarea>
+                    </div>
+                    <div class="group-button">
+                        <h5></h5>
+                        <label for="nhaXuatBanAdd" class="editor-label">Tệp đính kèm<span class="red-text"></span></label>
+                        <div class="group-button-action btn-add-file">
+                            <ul id="ul-fileYKienChuaPhanHoi" class="cus-add-file add-file-modal"></ul>
+                            <button type="button" class="btn btn-outline-blue" id="btn-AddFileYKienChuaPhanHoi">Chọn tệp</button>
+                            <span class="dinhDang-file">.pdf | .docx | .xlsx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btnHuyThemMoiLichSuSauBenh">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btnYKienChuaPhanHoi">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--Modal update báo cáo tiến độ -->
+<div class="modal fade" id="modalUpdateYKienPhanHoi" role="dialog">
+    <div class="modal-dialog modal-dialogDN" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="">Cập nhật ý kiến</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <input id="maYKienUpdate" type="hidden" />
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 form-group">
+                        <label for="tenTapChiAdd" class="editor-label">Nội dung<span class="red-text"> *</span></label>
+                        <textarea class="form-control" id="noiDungBaoCaoUpdate"></textarea>
+                    </div>
+                    <div class="group-button">
+                        <h5></h5>
+                        <label for="nhaXuatBanAdd" class="editor-label">Tệp đính kèm<span class="red-text"></span></label>
+                        <div class="group-button-action btn-add-file">
+                            <ul id="ul-fileYKienUpdate" class="cus-add-file add-file-modal"></ul>
+                            <button type="button" class="btn btn-outline-blue" id="btn-UpdateFileYKien">Chọn tệp</button>
+                            <span class="dinhDang-file">.pdf | .docx | .xlsx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btnHuyThemMoiLichSuSauBenh">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btnYKienUpdate">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal delete file ý kiến-->
+<div class="modal fade" id="modalDeleteFileYKien" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-delete">
+            <div class="modal-header">
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="warning" role="form">
+                    <div class="modal-icon-delete">
+                        <i class="icon icon-ic_fluent_delete_24_regular"></i>
+                    </div>
+                    <input type="hidden" class="form-control" id="idFileYKien">
+                    <input type="hidden" class="form-control" id="tenFileYKien">
+                    <div class="notiDelDn">Bạn có chắc chắn muốn xóa tệp kèm theo</div>
+                    <h6 class="titleDnDelete" id="titleDelBaoCao"></h6>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" id="deleteFileYKien" class="btn btn-unsetwidth btn-danger text-white">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal delete ý kiên-->
+<div class="modal fade" id="modalDeleteYKien" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-delete">
+            <div class="modal-header">
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="warning" role="form">
+                    <div class="modal-icon-delete">
+                        <i class="icon icon-ic_fluent_delete_24_regular"></i>
+                    </div>
+                    <input type="hidden" class="form-control" id="maYKienDelete">
+                    <input type="hidden" class="form-control" id="maBaoCaoDelete">
+                    <div class="notiDelDn">Bạn có chắc chắn muốn xóa ý kiến với nội dung</div>
+                    <h6 class="titleDnDelete" id="titleYKienDelete"></h6>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" id="deleteYKien" class="btn btn-unsetwidth btn-danger text-white">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const IDUser = "@Model.IDUser"
+        const URLDetails = '@Url.Action("ChiTietHopDong1", "HopDong")';
+    </script>
+    <script src="~/pages/BaoCao/BaoCao.js">
+
+    </script>
+}

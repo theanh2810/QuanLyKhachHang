@@ -1,0 +1,305 @@
+﻿@page
+@model QuanLyKhachHang.Pages.DanhMuc.SanPhamDichVu.IndexModel
+@{
+}
+
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Danh mục sản phẩm/dịch vụ</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="titleTable area-button">
+            <div class="filter-datatable">
+            </div>
+            <div class="text-right">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-export-excel" data-toggle="modal" id="btnExportExcel">Xuất excel</button>
+                    <button type="button" class="btn btn-success" data-toggle="modal" id="btn-add-service">Thêm mới</button>
+                </div>
+            </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-groupService">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-Service" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên sản phẩm/dịch vụ</th>
+                            <th>Trị giá (VND)</th>
+                            <th>Kỳ hạn thuê/<br/>Thời hạn bảo hành (tháng)</th>
+                            <th>Trạng thái</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal add-->
+<div class="modal fade" id="modalAddService" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Thêm sản phẩm/dịch vụ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="EmptyModal()"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group radioCustom">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" id="radioSpAdd" name="chooseTypeServiceAdd" value="true" checked/> 
+                                <label for="radioSpAdd">Sản phẩm</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioDvAdd" name="chooseTypeServiceAdd" value="false" /> 
+                                <label for="radioDvAdd">Dịch vụ</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="nameServiceAdd" class="editor-label">Tên sản phẩm<span class="red-text"> *</span></label>
+                        <input type="text" class="form-control" placeholder="Nhập" id="nameServiceAdd">
+                    </div>
+                    <div class="form-group">
+                        <label for="selectGroupServiceAdd" class="editor-label">Nhóm sản phẩm<span class="red-text"> *</span></label>
+                        <select id="selectGroupServiceAdd" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="editor-label" for="priceAdd">Trị giá (VND)</label>
+                                <input type="text" class="form-control check-num" id="priceAdd" placeholder="10000"/> 
+                            </div>
+                            <div class="col-md-6">
+                                <label class="editor-label" for="maintenanceAdd">Hạn bảo hành (tháng)</label>
+                                <input type="text" class="form-control check-num" id="maintenanceAdd" placeholder="24"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="selectTechnicalPersonAdd" class="editor-label">Người phụ trách kỹ thuật<span class="red-text"> *</span></label>
+                        <select id="selectTechnicalPersonAdd" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="descriptionAdd" class="editor-label">Mô tả</label>
+                        <textarea type="text" class="form-control" id="descriptionAdd" placeholder="Nhập mô tả"></textarea>
+                    </div>
+                    <div class="form-group radioCustom">
+                        <div class="row">
+                            <label for="radioSpAdd">Trạng thái</label>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioStatusYesAdd" name="chooseStatusServiceAdd" value="true" checked />
+                                <label for="radioStatusYesAdd">Đang kinh doanh</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioStatusNoAdd" name="chooseStatusServiceAdd" value="false" />
+                                <label for="radioStatusNoAdd">Ngừng kinh doanh</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" onclick="EmptyModal()">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btn-save">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal edit-->
+<div class="modal fade" id="modalEditService" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Cập nhật sản phẩm/dịch vụ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="EmptyModal()"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group radioCustom">
+                        <input type="hidden" id="idEdit" />
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" id="radioSpEdit" name="chooseTypeServiceEdit" value="true"/> 
+                                <label for="radioSpEdit">Sản phẩm</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioDvEdit" name="chooseTypeServiceEdit" value="false" />
+                                <label for="radioDvEdit">Dịch vụ</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="nameServiceEdit" class="editor-label">Tên sản phẩm<span class="red-text"> *</span></label>
+                        <input type="text" class="form-control" id="nameServiceEdit">
+                    </div>
+                    <div class="form-group">
+                        <label for="selectGroupServiceEdit" class="editor-label">Nhóm sản phẩm<span class="red-text"> *</span></label>
+                        <select id="selectGroupServiceEdit" class="form-control"></select>
+                    </div>
+                    <div class="form-group radioCustom">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="editor-label" for="priceEdit">Trị giá (VND)</label>
+                                <input type="text" class="form-control check-num" id="priceEdit"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="editor-label" for="maintenanceEdit">Hạn bảo hành (tháng)</label>
+                                <input type="text" class="form-control check-num" id="maintenanceEdit"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="selectTechnicalPersonEdit" class="editor-label">Người phụ trách kỹ thuật<span class="red-text"> *</span></label>
+                        <select id="selectTechnicalPersonEdit" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="descriptionEdit" class="editor-label">Mô tả</label>
+                        <textarea type="text" class="form-control" id="descriptionEdit" placeholder="Nhập mô tả"></textarea>
+                    </div>
+                    <div class="form-group radioCustom">
+                        <div class="row">
+                            <label for="radioSpAdd">Trạng thái</label>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioStatusYesEdit" name="chooseStatusServiceEdit" value="true"/>
+                                <label for="radioStatusYesEdit">Đang kinh doanh</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioStatusNoEdit" name="chooseStatusServiceEdit" value="false" />
+                                <label for="radioStatusNoEdit">Ngừng kinh doanh</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="editor-label">Người cập nhật</label>
+                                <input type="text" class="form-control" id="nguoiCapNhatEdit" disabled/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="editor-label">Ngày cập nhật</label>
+                                <input type="text" class="form-control" id="ngayCapNhatEdit" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" onclick="EmptyModal()">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btn-edit">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Delete-->
+<div class="modal fade" id="modalDeleteService" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-delete">
+            <div class="modal-header">
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="warning" role="form">
+                    <div class="modal-icon-delete"><i class="icon icon-ic_fluent_delete_24_regular"></i></div>
+                    <input type="hidden" class="form-control" id="idDelete">
+                    <div class="notiDelDn">Bạn có chắc chắn muốn xóa tên sản phẩm/dịch vụ</div>
+                    <h6 id="nameDelete" class="titleDnDelete"></h6>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" id="btn-delete" class="btn btn-unsetwidth btn-danger text-white">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal detail-->
+<div class="modal fade" id="modalDetailService" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Chi tiết sản phẩm/dịch vụ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="editViewDetail detailSPDV row">
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Loại sản phẩm/dịch vụ:</span>
+                        <span class="name-ttkh" id="chooseTypeServiceDetail"></span>
+                    </div>
+                   @* <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>Mã sản phẩm/dịch vụ:</label>
+                            </div>
+                            <div class="col-md-9">
+                                <p id="codeServiceDetail"></p>
+                            </div>
+                        </div>
+                    </div>*@
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Tên sản phẩm/dịch vụ:</span>
+                        <span class="name-ttkh" id="nameServiceDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Nhóm sản phẩm/dịch vụ:</span>
+                        <span class="name-ttkh" id="selectGroupServiceDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Trị giá:</span>
+                        <span class="name-ttkh" id="priceDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Hạn bảo hành:</span>
+                        <span class="name-ttkh" id="maintenanceDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Phụ trách kỹ thuật:</span>
+                        <span class="name-ttkh" id="technicalPersonDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Trạng thái:</span>
+                        <span class="name-ttkh" id="statusDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Người cập nhật:</span>
+                        <span class="name-ttkh" id="nguoiCapNhatDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh">
+                        <span class="title-ttkh">Ngày cập nhật:</span>
+                        <span class="name-ttkh" id="ngayCapNhatDetail"></span>
+                    </div>
+                    <div class="col-md-12 gr-title-ttkh text-mota">
+                        <span class="title-ttkh">Mô tả:</span>
+                        <span class="titleDetail" id="descriptionDetail"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>const IDUser = '@Model.IDUser'</script>
+    <script src="~/pages/SanPhamDichVu/Index.js"></script>
+}

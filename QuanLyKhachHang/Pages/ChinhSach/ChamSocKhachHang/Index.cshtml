@@ -1,0 +1,52 @@
+﻿@page
+@model QuanLyKhachHang.Pages.ChinhSach.ChamSocKhachHang.IndexModel
+@{
+}
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Quản lý chăm sóc khách hàng</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="titleTable area-button">
+            <div class="filter-datatable">
+            </div>
+@*             <div class="text-right">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-success" data-toggle="modal" id="ThemKhachHang">Thêm mới</button>
+                </div>
+            </div> *@
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-KhachHang">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-SanPhamDichVu" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên khách hàng</th>
+                            <th>Sản phẩm/dịch vụ</th>
+                            <th>Người chăm sóc</th>
+                            <th>Nội dung</th>
+                            <th>Số điện thoại liên hệ</th>
+                            <th>Ngày xúc tiến</th>
+
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div id="page-record" class="page-record-custom"></div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        const urlDetails = '@Url.Action("ThongTinDetail","ChinhSach")';
+        const ItemId = '@ViewBag.maKhachHang';
+    </script>
+    <script src="~/pages/ChinhSach/ChamSocKhachHang/index.js"></script>
+}

@@ -1,0 +1,34 @@
+﻿@page
+@model QuanLyKhachHang.Pages.SanPham.IndexModel
+@{
+}
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Danh sách sản phẩm</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div style="width:100%; margin:0 auto;">
+            <table id="dataTable" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Stt</th>
+                        <th>Sản phẩm/Dịch vụ</th>
+                        <th>Số lượng khách hàng</th>
+                        <th>Số lượng hợp đồng</th>
+                        <th>Khách hàng</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>const URLDetail = '@Url.Action("ChiTietSanPham","SanPham")'</script>
+    <script src="~/pages/SanPhamDichVu/Statistical.js">
+
+    </script>
+}

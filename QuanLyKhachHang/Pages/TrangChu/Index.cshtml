@@ -1,0 +1,50 @@
+﻿@page "/Home/Trangchu"
+@model QuanLyKhachHang.Pages.TrangChu.IndexModel
+@{
+}
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Danh sách hợp đồng</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="titleTable area-button">
+            <div class="filter-datatable">
+            </div>
+            <div class="text-right">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-success" data-toggle="modal" id="ThemHopDong">Thêm mới</button>
+                </div>
+            </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-KhachHang">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-HopDong" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên hợp đồng</th>
+                            <th>Loại hợp đồng</th>
+                            <th>Sản phẩm/Dịch vụ</th>
+                            <th>Khách hàng</th>
+                            <th>Giá trị (đồng)</th>
+                            <th>Thời gian HĐ</th>
+                            <th>Trạng thái HĐ</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div id="page-record" class="page-record-custom"></div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+
+    <script src="~/pages/TrangChu/TrangChu.js"></script>
+
+
+}

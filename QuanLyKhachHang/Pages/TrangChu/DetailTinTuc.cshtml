@@ -1,0 +1,52 @@
+﻿@page
+@model QuanLyCayXanh.Pages.TrangChu.DetailTinTucModel
+@{
+}
+<div class="tintuc-cayxanh">
+    <div class="container-new1">
+        <div class="view-new-home">
+            <div class="quanly-new">
+                <div class="col-ctnews">
+                    <div id="chitiettintuc"></div>
+                </div>
+                <div class="col-cmnews">
+                    <div class="chuyenMucNews">
+                        <div class="titleChuyenMuc">Thông tin cảnh quan</div>
+                        <div>
+                            <div class="rightMenuNews" id="chuyen-muc-tin-tuc">
+                                @* <ul>
+                                    <li><a href="/TrangChu/TinTuc">Cây xanh Thành thị</a></li>
+                                    <li><a href="/TrangChu/TinTuc">Cây xanh Ngoại ô</a></li>
+                                    <li><a href="/TrangChu/TinTuc">Cây xanh Đô thị</a></li>
+                                    <li><a href="/TrangChu/CayCamTrong">Cây cấm trồng</a></li>
+                                    <li><a href="/TrangChu/DanhMuc">Chủng loại cây xanh</a></li>
+                                </ul> *@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="view-docnhieunhat">
+                        <div class="title-docnhieunhat">Đọc nhiều nhất</div>
+                        <div id="render-baidocnhieunhat">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>const ID = "@ViewBag.Id"</script>
+    <script>const Url1 = "@Url.Action("TinTuc","Home")"</script>
+    <script>const Url = "@Url.Action("ChuyenTrangTinTuc","Home")"</script>
+    <script src="~/pages/TrangChu/DetailTinTuc.js"></script>
+    <script>
+        $(function () {
+            var url = window.location.pathname;
+            console.log(url)
+            if (url == '/Home/ChuyenTrangTinTuc') {
+                $('.groupbgMenu').addClass('custom-menu')
+                $('.groupbgMenu').find('.change-container').removeClass('container').removeClass('container-new').addClass('container-new1');
+            }
+        });
+    </script>
+}

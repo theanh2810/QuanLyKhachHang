@@ -1,0 +1,73 @@
+﻿<div class="custom-form-general">
+    <div class="btn-backView">
+        <div class="titlePage-back">
+            <div class="gr-iconBack">
+                <i class="icon icon-backview icon-ic_fluent_arrow_left_24_filled" id="id-btn-quaylai"></i>
+                <span class="TrangChu">Thêm mới loại hợp đồng</span>
+            </div>
+        </div>
+    </div>
+    <div class="page-view">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label class="editor-label">Thuộc kiểu<span class="red-text"> *</span></label>
+                <select class="form-control" id="maKieuHopDong"></select>
+            </div>
+            <div class="col-md-4 form-group">
+                <label class="editor-label">Tên loại hợp đồng<span class="red-text"> *</span></label>
+                <input type="text" placeholder="Nhập tên loại hợp đồng" class="form-control" id="tenLoai" maxlength="100" />
+            </div>
+
+            <div class="col-md-4 form-group">
+                <label for="tenTapChiAdd" class="editor-label">Số ngày cảnh báo trước</label>
+                <input type="text" placeholder="Nhập số ngày cảnh báo" class="form-control" id="soNgayCanhBaoTruoc" />
+            </div>
+            <div class="col-md-12 form-group">
+                <label for="nhaXuatBanAdd" class="editor-label">Mô tả</label>
+                <textarea type="text" placeholder="Nhập mô tả loại hợp đồng" class="form-control" id="moTa" maxlength="500"></textarea>
+            </div>
+        </div>
+        <div class="titleTable area-button">
+            <div for="nhaXuatBanAdd" class="tt-KhachHang">Danh sách các bước</div>
+            <div class="group-button-action text-right">
+                <button type="button" class="btn btn-success" id="themMoiBuocThucHien">Thêm mới</button>
+            </div>
+        </div>
+        <div class="form-group table-hopDong table-themMoiHD">
+            <table id="dataTable-ttHopDong" class="table-border row-border compact dataTable data-tableCustom">
+                <thead>
+                    <tr>
+                        <th>Tên bước thực hiện</th>
+                        <th>Thứ tự</th>
+                        <th>Mô tả</th>
+                        <th class="center-align">Cần thiết</th>
+                        <th class="center-align">Sử dụng</th>
+                        <th class="center-align">Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody id="listAddBuocThucHien">
+                    <tr>
+                        <td><select class="tenBuoc form-control"></select></td>
+                        <td><input type="number" placeholder="Nhập thứ tự" class="thuTu form-control" /></td>
+                        <td><textarea rows="1" placeholder="Nhập mô tả" class="moTa form-control"></textarea></td>
+                        <td class="center-align"><input type="checkbox" class="canThiet center-align" /></td>
+                        <td class="center-align"><input type="checkbox" class="suDung center-align" /></td>
+                        <td>
+                            <div class="edit-delete-detail">
+                                <span title="Xóa" class="btn-delete delete-icon fluent-ui fluent-ui-filled" data-bs-toggle="tooltip" data-bs-placement="bottom"></span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="group-button-action">
+            <button type="button" class="btn btn-close-form btn-outline-primary d-none" data-bs-dismiss="modal" id="btnHuyThemMoiLichSuSauBenh">Hủy bỏ</button>
+            <button type="button" class="btn btn-submit-form btn-primary" id="btnSaveLoaiHopDong">Lưu</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="/pages/DanhMuc/LoaiHopDong/ThemMoi.js"></script>
+}

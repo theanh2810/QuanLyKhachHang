@@ -1,0 +1,115 @@
+﻿@page
+@model QuanLyKhachHang.Pages.KhachHang.QuanTam.IndexModel
+@{
+}
+
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Danh sách khách hàng quan tâm</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="titleTable area-button">
+            <div class="filter-datatable">
+            </div>
+            <div class="text-right">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-success" data-toggle="modal" id="ThemKhachHang">Thêm mới</button>
+                </div>
+            </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-KhachHang">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-KhachHang" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên khách hàng</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Ngày tạo</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div id="page-record" class="page-record-custom"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal add khách hàng quan tâm-->
+<div class="modal fade" id="modalAddKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Thêm mới khách hàng quan tâm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="tenTapChiAdd" class="editor-label">Tên khách hàng<span class="red-text"> *</span></label>
+                                <select id="tenKhachHang" class="form-control">
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nhaXuatBanAdd" class="editor-label">Tên sản phẩm <span class="red-text">*</span></label>
+                                <select id="tenSanPham" class="form-control">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="group-button">
+                        <label for="nhaXuatBanAdd" class="editor-label">Tệp đính kèm</label>
+                        <div>
+                            <button type="button" class="btn btn-file-dinhkem" id="btn-AddFile">Chọn tệp</button>
+                            <ul id="ul-file"></ul>
+                        </div>
+                    </div>*@
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btnHuyThemMoiLichSuSauBenh">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btnsaveKhachHangQuanTamAdd">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Delete-->
+<div class="modal fade" id="modalDeleteKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-delete">
+            <div class="modal-header">
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="warning" role="form">
+                    <div class="modal-icon-delete">
+                        <i class="icon icon-ic_fluent_delete_24_regular"></i>
+                    </div>
+                    <input type="hidden" class="form-control" id="idKhachHangQuanTam">
+                    <input type="hidden" class="form-control" id="tenKhachHangQuanTam">
+                    <div class="notiDelDn">Bạn có chắc chắn muốn xóa khách hàng quan tâm</div>
+                    <h6 class="titleDnDelete" id="titleDel"></h6>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" id="deleteKhachHangQuanTam" class="btn btn-unsetwidth btn-danger text-white">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/pages/KhachHang/QuanTam/Index.js"></script>
+}

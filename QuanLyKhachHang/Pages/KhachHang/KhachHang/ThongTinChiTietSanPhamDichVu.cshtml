@@ -1,0 +1,167 @@
+﻿@page
+@model QuanLyKhachHang.Pages.KhachHang.KhachHang.ThongTinChiTietSanPhamDichVuModel
+@{
+
+}
+<div class="cus-form-general">
+    <div class="btn-backView">
+        <div class="titlePage-back">
+            <div class="gr-iconBack">
+                <i class="icon icon-backview icon-ic_fluent_arrow_left_24_filled" id="id-btn-quaylai"></i>
+                <span class="TrangChu title-layout">Hoạt động xúc tiến</span>
+                <i class="icon-breadcrumb icon-ic_fluent_chevron_right_24_filled"></i>
+                <span class="title-layout title-namekh" id="span-tenkhachhang">Chi tiết hoạt động xúc tiến</span>
+            </div>
+            @*<div class="group-button-action">
+            <button type="button" id="id-btn-quaylai" class="btn btn-outline-blue" data-toggle="modal">Quay lại</button>
+            </div>*@
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="collapse-down">
+            <div class="tt-KhachHang">Thông tin khách hàng</div>
+        </div>
+        <div class="thongTin-Kh">
+            <div class="row">
+                <div class="col-md-6 gr-title-ttkh">
+                    <span class="title-ttkh title-set-w">Khách hàng: </span>
+                    <span class="name-ttkh name-ttkh-text" id="tenKhachHangInfo"></span>
+                </div>
+                <div class="col-md-6 gr-title-ttkh">
+                    <span class="title-ttkh title-set-w">Địa chỉ: </span>
+                    <span class="name-ttkh name-ttkh-text" id="diaChiInfo"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 gr-title-ttkh">
+                    <span class="title-ttkh title-set-w">Số điện thoại: </span>
+                    <span class="name-ttkh name-ttkh-text" id="dienThoaiInfo"></span>
+                </div>
+                <div class="col-md-6 gr-title-ttkh">
+                    <span class="title-ttkh title-set-w">Hộp thư: </span>
+                    <span class="name-ttkh name-ttkh-blue" id="hopThuInfo"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 gr-title-ttkh">
+                    <span class="title-ttkh title-set-w">Người đại diện: </span>
+                    <span class="name-ttkh name-ttkh-text" id="nguoiDaiDienInfo"></span>
+                </div>
+                <div class="col-md-6 gr-title-ttkh">
+                    <span class="title-ttkh title-set-w">Website: </span>
+                    <span class="name-ttkh name-ttkh-text" id="webSiteInfo"></span>
+                </div>
+            </div>
+        </div>
+        <div class="tt-KhachHang name-table">Sản phẩm xúc tiến</div>
+        <div class="titleTable area-button">
+            <div class="filter-datatable">
+            </div>
+            <div class="text-right">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-success" data-toggle="modal" id="ThemKhachHang">Thêm mới</button>
+                </div>
+            </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-KhachHang">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-KhachHang" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Số lần xúc tiến</th> 
+                            <th>Ngày tạo</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div id="page-record" class="page-record-custom"></div>
+        </div>
+    </div>
+</div>
+<!-- Modal add khách hàng quan tâm-->
+<div class="modal fade" id="modalAddKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Thêm mới sản phẩm xúc tiến</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group">
+                        <div class="row">
+@*                             <div class="col-md-6">
+                                <label for="tenTapChiAdd" class="editor-label">Tên khách hàng<span class="red-text"> *</span></label>
+                                <select id="tenKhachHang" class="form-control">
+                                </select>
+                            </div> *@
+                            <div class="col-md-12">
+                                <label for="nhaXuatBanAdd" class="editor-label">Tên sản phẩm <span class="red-text">*</span></label>
+                                <select id="tenSanPham" class="form-control">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="group-button">
+                    <label for="nhaXuatBanAdd" class="editor-label">Tệp đính kèm</label>
+                    <div>
+                    <button type="button" class="btn btn-file-dinhkem" id="btn-AddFile">Chọn tệp</button>
+                    <ul id="ul-file"></ul>
+                    </div>
+                    </div>*@
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btnHuyThemMoiLichSuSauBenh">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btnsaveKhachHangQuanTamAdd">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* model xoa quan tam *@
+<!-- Modal Delete-->
+<div class="modal fade" id="modalDeleteKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-delete">
+            <div class="modal-header">
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="warning" role="form">
+                    <div class="modal-icon-delete">
+                        <i class="icon icon-ic_fluent_delete_24_regular"></i>
+                    </div>
+                    <input type="hidden" class="form-control" id="idKhachHangQuanTam">
+                    <input type="hidden" class="form-control" id="tenKhachHangQuanTam">
+                    <input type="hidden" class="form-control" id="idKhachHang">
+                    <input type="hidden" class="form-control" id="idSanPham">
+                    <div class="notiDelDn">Bạn có chắc chắn muốn xóa sản phẩm khách hàng quan tâm</div>
+                    <h6 class="titleDnDelete" id="titleDel"></h6>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" id="deleteKhachHangQuanTam" class="btn btn-unsetwidth btn-danger text-white">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const IDUser = '@ViewBag.IDUser'
+        const urlDetails = '@Url.Action("ThongTinDetailXucTien","XucTien")';
+        const ItemId = '@ViewBag.maKhachHang';
+        const urlBack = '@Url.Action("ThongTinKhachHang","KhachHang")';
+        // const ItemId = '@ViewBag.maKhachHang';
+    </script>
+    <script src="~/pages/khachhang/khachhang/chamsockhachhangchitiet.js"></script>
+    
+}

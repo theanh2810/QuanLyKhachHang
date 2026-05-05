@@ -1,0 +1,82 @@
+﻿@page
+@model QuanLyKhachHang.Pages.ThietLap.CanhBao.IndexModel
+@{
+}
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Thiết lập thời hạn cảnh báo</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="titleTable area-button">
+            <div class="filter-datatable"> </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-groupService">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-warning" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Đối tượng cảnh báo</th>
+                            <th>Thời hạn cảnh báo(ngày)</th>
+                            <th>Sử dụng</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div id="page-record" class="page-record-custom"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal edit-->
+<div class="modal fade" id="modalEditWarning" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Cập nhật thời hạn cảnh báo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <input type="hidden" id="idEdit" />
+                    <div class="form-group">
+                        <label for="nameWarningEdit" class="editor-label">Đối tượng cảnh báo</label>
+                        <input type="text" class="form-control" id="nameWarningEdit" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeWarningEdit" class="editor-label">Thời hạn cảnh báo(ngày)<span class="red-text"> *</span></label>
+                        <input type="text" class="form-control check-num" id="timeWarningEdit" />
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" id="useWaringEdit" name="chooseUseWarningEdit" value="true" />
+                                <label for="useWaringEdit">Sử dụng</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="noUseWaringEdit" name="chooseUseWarningEdit" value="false" />
+                                <label for="noUseWaringEdit">Không sử dụng</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btn-edit">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/pages/thietlap/canhbao/index.js"></script>
+}
+

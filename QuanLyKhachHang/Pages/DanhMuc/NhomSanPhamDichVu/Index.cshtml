@@ -1,0 +1,157 @@
+﻿@page
+@model QuanLyKhachHang.Pages.DanhMuc.NhomSanPhamDichVu.IndexModel
+@{
+}
+
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Danh mục nhóm sản phẩm/dịch vụ</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="titleTable area-button">
+            <div class="filter-datatable">
+            </div>
+            <div class="text-right">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-success" data-toggle="modal" id="btn-add">Thêm mới</button>
+                </div>
+            </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-groupService">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-groupService" class="table-border row-border compact dataTable data-tableCustom table-widthAuto" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên nhóm sản phẩm/dịch vụ</th>
+                            <th>Trạng thái</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal add-->
+<div class="modal fade" id="modalAdd" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Thêm nhóm sản phẩm/dịch vụ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="EmptyModal()"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group">
+                        <label for="nameAdd" class="editor-label">Tên nhóm sản phẩm/dịch vụ<span class="red-text"> *</span></label>
+                        <input type="text" class="form-control" placeholder="Nhập tên nhóm sản phẩm/dịch vụ" id="nameAdd">
+                    </div>
+                    <div class="form-group radioCustom">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" id="radioSpAdd" name="chooseTypeGroupAdd" value="true" checked />
+                                <label for="radioSpAdd">Sản phẩm</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioDvAdd" name="chooseTypeGroupAdd" value="false" />
+                                <label for="radioDvAdd">Dịch vụ</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" onclick="EmptyModal()">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btn-save">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal edit-->
+<div class="modal fade" id="modalEdit" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Cập nhật nhóm sản phẩm/dịch vụ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group">
+                        <input type="hidden" id="idEdit" />
+                        <label for="nameEdit" class="editor-label">Tên nhóm sản phẩm<span class="red-text"> *</span></label>
+                        <input type="text" class="form-control" placeholder="Nhập" id="nameEdit">
+                    </div>
+                    <div class="form-group radioCustom">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" id="radioSpEdit" name="chooseTypeGroupEdit" value="true" />
+                                <label for="radioSpEdit">Sản phẩm</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioDvEdit" name="chooseTypeGroupEdit" value="false" />
+                                <label for="radioDvEdit">Dịch vụ</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group radioCustom">
+                        <label class="editor-label">Trạng thái</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" id="radioUseEdit" name="chooseUseGroupEdit" value="true" />
+                                <label for="radioUseEdit">Áp dụng</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" id="radioNoUseEdit" name="chooseUseGroupEdit" value="false" />
+                                <label for="radioNoUseEdit">Hủy áp dụng</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btn-edit">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Delete-->
+<div class="modal fade" id="modalDeleteGroup" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-delete">
+            <div class="modal-header">
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="warning" role="form">
+                    <div class="modal-icon-delete"><i class="icon icon-ic_fluent_delete_24_regular"></i></div>
+                    <input type="hidden" class="form-control" id="idDelete">
+                    <div class="notiDelDn">Bạn có chắc chắn muốn xóa nhóm tên sản phẩm/dịch vụ</div>
+                    <h6 id="nameDelete"  class="titleDnDelete"></h6>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" id="btn-delete" class="btn btn-unsetwidth btn-danger text-white">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/pages/NhomSanPhamDichVu/Index.js"></script>
+}

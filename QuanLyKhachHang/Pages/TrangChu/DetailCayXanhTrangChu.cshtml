@@ -1,0 +1,108 @@
+﻿@page
+@model QuanLyCayXanh.Pages.TrangChu.DetailCayXanhTrangChuModel
+@{
+}
+<div class="tintuc-cayxanh">
+<div class="container-new1">
+<div class="view-detal-tree">
+    <div class="content-tree">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="text-detail">
+                    <div id="anh" class="owl-carousel owl-carousel-detailThamXanh"></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Tên khoa học:</label>
+                    <label class="" id="tenKhoaHocDetails" maxlength="500" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Loại cây:</label>
+                    <label class="" id="loaiCayDetails" maxlength="500" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Tên khu di tích:</label>
+                    <label class="" id="tenKhuDiTichDetails" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Tuyến đường:</label>
+                    <label class="" id="tuyenDuongDetails" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Thảm xanh:</label>
+                    <label class="" id="thamxanh" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Số hiệu quản lý:</label>
+                    <label class="" id="soHieuQuanLyDetails"></label>
+                </div>
+            </div>
+            <div class="col-md-3 set-width">
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Chiều cao:</label>
+                    <label class="" id="chieuCaoDetails" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Đường kính thân:</label>
+                    <label class="" id="duongKinhThanDetails" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Chu vi thân:</label>
+                    <label class="" id="chuViThan" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Cây bảo tồn:</label>
+                    <label class="" id="caybaoton" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label"> Trạng thái chặt hạ:</label>
+                    <label class="" id="chatha" />
+                </div>
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Năm trồng:</label>
+                    <label class="" id="namtrong" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="text-detail group-button-action">
+                    <div id="idQR"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-9">
+                <div class="text-detail">
+                    <label for="nhaXuatBanAdd" class="editor-label">Hiện trạng:</label>
+                    <label class="" id="hienTrangDetails" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="table-map" class="form-map">
+        <div id="viewDiv">
+            <div id="toolbarDiv" class="esri-component esri-widget">
+                <button id="distance" class="esri-widget--button esri-interactive esri-icon-measure-line" title="Distance Measurement Tool"></button>
+                <button id="area" class="esri-widget--button esri-interactive esri-icon-measure-area" title="Area Measurement Tool"></button>
+                <button id="clear" class="esri-widget--button esri-interactive esri-icon-trash" title="Clear Measurements"></button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+@section Scripts {
+    <script>const IdCayXanh = "@ViewBag.IdCayXanh"</script>
+    <script src="~/pages/TrangChu/DetailCayXanhTrangChu.js"></script>
+    <script>
+        $(function () {
+            var url = window.location.pathname;
+            console.log(url)
+            if (url == '/Home/ChuyenTrangCayXanhTrangChu') {
+                $('.groupbgMenu').addClass('custom-menu')
+                $('.groupbgMenu').find('.change-container').removeClass('container').removeClass('container-new').addClass('container-new1');
+            }
+        });
+    </script>
+}

@@ -1,0 +1,35 @@
+﻿@page
+@model QuanLyCayXanh.Pages.TrangChu.ChiTietPhanAnhModel
+<div class="gopYPhanAnh tintuc-cayxanh">
+    <div class="container-new1 container-new2">
+        <div class="custom-breadcrumb">
+            <span><a href="/">Trang chủ</a></span>
+            <span class="brPhanAnh"><a href="/TrangChu/PhanAnh">Phản ánh</a></span>
+            <span class="brDetailPhanAnh"><a>Chi tiết phản ánh</a></span>
+        </div>
+        <div class="quanly-new">
+            <div class="col-ctnews">
+                <div class="contentNews">
+                    <div id="data-container" class="noidungpa">
+                    </div>
+                </div>
+            </div>
+            <div class="col-cmnews">
+                <div class="view-docnhieunhat">
+                    <div class="title-docnhieunhat">Các phản ánh gần đây</div>
+                    <div>
+                           
+                        <div class="rightMenuNews" id="chuyen-muc-tin-tuc">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>const Url = "@Url.Action("ChiTietPhanAnh","Home")"</script>
+    <script>const Id = "@ViewBag.Id"</script>
+    <script>const TrangThai = "@ViewBag.TrangThai"</script>
+    <script src="~/pages/TrangChu/ChiTietPhanAnh.js"></script>
+}

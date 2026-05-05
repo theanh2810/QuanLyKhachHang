@@ -1,0 +1,305 @@
+﻿@page
+@model QuanLyCayXanh.Pages.TrangChu.BanDoThamXanhMatNuoc
+@{
+}
+<div>
+    <div id="popup-menuleft" class="toggle-display">
+        <div style="display: flex">
+            <ul class="nav" style="display: flex">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Lớp</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Thuộc tính</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">Bản đồ nền<span class="caret"></span></button>
+            <ul class="dropdown-menu" id="dropdown-menu1">
+                <li>
+                    <input type="radio" id="arcgis-streets" name="fav_language" checked="true" value="arcgis-streets">
+                    <label for="arcgis-streets">Đường phố</label>
+                </li>
+                <li>
+                    <input type="radio" id="arcgis-topographic" name="fav_language" value="arcgis-topographic">
+                    <label for="arcgis-topographic">Địa hình</label>
+                </li>
+                <li>
+                    <input type="radio" id="satellite" name="fav_language" value="satellite">
+                    <label for="satellite">Vệ tinh </label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">Lớp chuyên đề<span class="caret"></span></button>
+            <ul class="dropdown-menu" id="dropdown-menu2">
+                <li>
+                    <input type="checkbox" id="html" name="fav_language" value="0">
+                    <label for="html">Bản đồ cây xanh</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="html1" name="fav_language" value="1">
+                    <label for="html1">Công viên, vườn hoa</label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">Đường kính thân<span class="caret"></span></button>
+            <ul class="dropdown-menu" id="dropdown-menu3">
+                <li>
+                    <input type="checkbox" id="html" name="fav_language1" value="1">
+                    <label for="html">Cây loại 1: ĐK thân &lt;=20 cm</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="html" name="fav_language1" value="2">
+                    <label for="html">Cây loại 2: ĐK thân 20-50 cm</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="html" name="fav_language1" value="3">
+                    <label for="html">Cây loại 3: Đk thân &gt;50 cm</label>
+                </li>
+            </ul>
+        </div>
+        <div id="chitiet">
+        </div>
+
+
+        @* <p className="tree-name-attInfo"></p>
+        <table className="attInfo-table">
+        <tbody>
+        <tr>
+        <td className="attInfo-table-type">Tuyến đường:</td>
+        <td class="tuyen-duong"></td>
+        </tr>
+        <tr>
+        <td className="attInfo-table-type">Chủng loại:</td>
+        <td class="chung-loai">
+        </td>
+        </tr>
+        <tr>
+        <td className="attInfo-table-type">Tên khoa học:</td>
+        <td class="ten-khoa-hoc"></td>
+        </tr>
+        <tr>
+        <td className="attInfo-table-type">Đặc tính sinh học:</td>
+        <td class="dac-tinh-sinh-hoc"></td>
+        </tr>
+        <tr>
+        <td className="attInfo-table-type">Số quản lý:</td>
+        <td class="so-quan-ly"></td>
+        </tr>
+        <tr>
+        <td className="attInfo-table-type">Đường kính:</td>
+        <td class="duong-kinh"></td>
+        </tr>
+        <tr>
+        <td className="attInfo-table-type">Chiều cao:</td>
+        <td class="chieu-cao"></td>
+        </tr>
+        <tr>
+        <td className="attInfo-table-type">Hiện trạng:</td>
+        <td class="hien-trang"></td>
+        </tr>
+        </tbody>
+        </table>
+        <img src="" alt="" /> *@
+
+    </div>
+    <div id="filter-slider" class="map-sidebar toggle-display">
+        <div class="card-body">
+            <h5 class="card-title" style="cursor: pointer" id="filter-sidebar-header"><i class="ft-arrow-left"></i>&nbsp;&nbsp;Tìm kiếm nâng cao</h5>
+            <div id="filter-sidebar" class="m-custom-group" style="margin-top: 10px">
+                <div class="row">
+                    <div class="col-lg-4 m-custom-col">
+                        <fieldset class="form-group">
+                            <label class="d-block">Loại tìm kiếm</label>
+                            <select class="form-control select2-hidesearch select2-hidden-accessible" id="filter-type-slt" tabindex="-1" aria-hidden="true">
+                                <option value="nc" selected="">Tìm kiếm nâng cao</option>
+                                <option value="xq">Tìm kiếm xung quanh</option>
+                            </select>
+                            <span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-filter-type-slt-container"><span class="select2-selection__rendered" id="select2-filter-type-slt-container" title="Tìm kiếm nâng cao">Tìm kiếm nâng cao</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                        </fieldset>
+                    </div>
+                    <div class="col-lg-4 m-custom-col">
+                        <fieldset class="form-group">
+                            <label class="d-block">Lĩnh vực</label>
+                            <select class="form-control select2-hidesearch select2-hidden-accessible" id="filter-lv-slt" tabindex="-1" aria-hidden="true">
+                                <option value="1">Điểm du lịch</option>
+                                <option value="2">Du lịch</option>
+                                <option value="3">Dịch vụ</option>
+                                <option value="4">Lễ hội</option>
+                                <option value="5">Phản ánh hiện trường</option>
+                            </select>
+                            <span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-filter-lv-slt-container"><span class="select2-selection__rendered" id="select2-filter-lv-slt-container" title="Điểm du lịch">Điểm du lịch</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                        </fieldset>
+                    </div>
+                    <div class="col-lg-4 m-custom-col" id="filter-lh-slt-wrapper">
+                        <fieldset class="form-group">
+                            <label class="d-block">Loại hình</label>
+                            <select class="form-control select2 hidesearch select2-hidden-accessible" id="filter-lh-slt" tabindex="-1" aria-hidden="true"><option value="1_1">Văn hóa</option><option value="1_2">Làng nghề truyền thống</option><option value="1_3">Thiên nhiên - Khám phá</option><option value="1_4">Tâm linh</option><option value="1_5">Lịch sử</option></select>
+                            <span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-filter-lh-slt-container"><span class="select2-selection__rendered" id="select2-filter-lh-slt-container" title="Văn hóa">Văn hóa</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                        </fieldset>
+                    </div>
+                    <section class="w-100" id="adv-filter-content">
+                        <div class="col-12 m-custom-col">
+                            <fieldset class="form-group">
+                                <label>Tìm kiếm</label>
+                                <input type="text" class="form-control" id="search-input">
+                            </fieldset>
+                        </div>
+                        <div class="col-12 m-custom-col d-none" id="tenDoanhNghiepWrapper">
+                            <fieldset class="form-group">
+                                <label>Tên doanh nghiệp</label>
+                                <input type="text" class="form-control" id="ten-dn-input">
+                            </fieldset>
+                        </div>
+                        <section class="col-12 m-custom-col" id="adv-diemdulich">
+                            <div class="row">
+                                <div class="col-12 m-custom-col">
+                                    <label>Địa chỉ</label>
+                                </div>
+                                <div class="col-lg-4 m-custom-col" id="filter-ch-wrapper">
+                                    <fieldset class="form-group">
+                                        <select class="form-control select2 select2-hidden-accessible" id="filter-ddl-ch-slt" tabindex="-1" aria-hidden="true"><option value="-1">Quận/Huyện/Thị xã</option><option value="2">Thị xã Hương Thủy</option><option value="3">Huyện Quảng Điền</option><option value="4">Huyện Phong Điền</option><option value="9">Thị xã Hương Trà</option><option value="10">Huyện A Lưới</option><option value="11">Huyện Nam Đông</option><option value="12">Huyện Phú Vang</option><option value="13">Huyện Phú Lộc</option><option value="16">Thành phố Huế</option></select>
+                                        <span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-filter-ddl-ch-slt-container"><span class="select2-selection__rendered" id="select2-filter-ddl-ch-slt-container" title="Quận/Huyện/Thị xã">Quận/Huyện/Thị xã</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </fieldset>
+                                </div>
+                                <div class="col-lg-4 m-custom-col" id="filter-cx-wrapper">
+                                    <fieldset class="form-group">
+                                        <select class="form-control select2 select2-hidden-accessible" id="filter-ddl-cx-slt" tabindex="-1" aria-hidden="true"><option value="-1">Xã/phường/thị trấn</option></select>
+                                        <span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-filter-ddl-cx-slt-container"><span class="select2-selection__rendered" id="select2-filter-ddl-cx-slt-container" title="Xã/phường/thị trấn">Xã/phường/thị trấn</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </fieldset>
+                                </div>
+                                <div class="col-lg-4 m-custom-col" id="filter-td-wrapper">
+                                    <fieldset class="form-group">
+                                        <input type="text" class="form-control" id="filter-ddl-duong-input" placeholder="Nhập tên đường phố">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row d-none" id="filter-pl-wrapper">
+                                <div class="col-12 m-custom-col">
+                                    <label>Phân loại</label>
+                                </div>
+                                <div class="col-12 m-custom-col btn-filter-group">
+                                    <div class="row" id="filter-pl-content">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-none" id="filter-cslt-wrapper">
+                                <div class="col-12 m-custom-col">
+                                    <label>Loại phòng</label>
+                                </div>
+                                <div class="col-12 m-custom-col btn-filter-group">
+                                    <div class="row" id="filter-cslt-lp-content">
+                                    </div>
+                                </div>
+                                <div class="col-12 m-custom-col">
+                                    <label>Dịch vụ</label>
+                                </div>
+                                <div class="col-12 m-custom-col btn-filter-group">
+                                    <div class="row" id="filter-cslt-dv-content">
+                                    </div>
+                                </div>
+                                <div class="col-12 m-custom-col">
+                                    <label>Hạng sao</label>
+                                </div>
+                                <div class="col-12 m-custom-col btn-filter-group">
+                                    <div class="row" id="filter-cslt-hs-content">
+                                        <div class="col-12 col-md-6 col-lg-4 col-xl-3 btn-filter-item m-custom-col">
+                                            <button type="button" class="btn filter-selector" data-fid="1">
+                                                1 sao
+                                            </button>
+                                        </div>
+                                        <div class="col-12 col-md-6 col-lg-4 col-xl-3 btn-filter-item m-custom-col">
+                                            <button type="button" class="btn filter-selector" data-fid="2">
+                                                2 sao
+                                            </button>
+                                        </div>
+                                        <div class="col-12 col-md-6 col-lg-4 col-xl-3 btn-filter-item m-custom-col">
+                                            <button type="button" class="btn filter-selector" data-fid="3">
+                                                3 sao
+                                            </button>
+                                        </div>
+                                        <div class="col-12 col-md-6 col-lg-4 col-xl-3 btn-filter-item m-custom-col">
+                                            <button type="button" class="btn filter-selector" data-fid="4">
+                                                4 sao
+                                            </button>
+                                        </div>
+                                        <div class="col-12 col-md-6 col-lg-4 col-xl-3 btn-filter-item m-custom-col">
+                                            <button type="button" class="btn filter-selector" data-fid="5">
+                                                5 sao
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-none" id="filter-adv-pa-wrapper">
+                                <div class="col-12 m-custom-col">
+                                    <label>Lĩnh vực</label>
+                                </div>
+                                <div class="col-12 m-custom-col">
+                                    <fieldset class="form-group">
+                                        <select class="form-control select2 select2-hidden-accessible" id="filter-ddl-pa-slt" tabindex="-1" aria-hidden="true">
+                                        </select>
+                                        <span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-filter-ddl-pa-slt-container"><span class="select2-selection__rendered" id="select2-filter-ddl-pa-slt-container"></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row d-none" id="filter-adv-le-hoi-wrapper">
+                                <div class="col-12 m-custom-col">
+                                    <label>Loại lễ hội</label>
+                                </div>
+                                <div class="col-12 m-custom-col">
+                                    <fieldset class="form-group">
+                                        <select class="form-control select2 select2-hidden-accessible" id="filter-ddl-le-hoi-slt" tabindex="-1" aria-hidden="true">
+                                        </select>
+                                        <span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-filter-ddl-le-hoi-slt-container"><span class="select2-selection__rendered" id="select2-filter-ddl-le-hoi-slt-container"></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+                    <section class="w-100 d-none" id="adv-filter-xq-content">
+                        <div class="col-12 m-custom-col">
+                            <fieldset class="form-group">
+                                <label>Bán kính tìm kiếm <span id="displayRadiusUnit">(m)</span></label>
+                                <input type="number" class="form-control" value="100" min="10" max="5000" id="bk-input">
+                                <p>
+                                    <small class="text-muted">Giá trị tối thiểu là <span id="displayRadiusMinValue">1</span> và tối đa là <span id="displayRadiusMaxValue">10000</span></small>.
+                                    <small class="text-muted">Hệ thống sẽ tìm kiếm dựa trên giá trị này.</small>
+                                </p>
+                            </fieldset>
+                        </div>
+                    </section>
+                    <div class="col-12 d-flex justify-content-end m-custom-col">
+                        <button type="button" class="btn btn-primary m-primary-color btn-min-width mr-1 mb-1" id="filter-btn">Tìm kiếm</button>
+                        <button type="button" class="btn btn-outline-light mb-1" id="filter-cancel-btn">Hủy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="viewDiv">
+    <div id="routerdesc"></div>
+    <div id="toolbarDiv" class="esri-component esri-widget">
+        <button id="distance"
+                class="esri-widget--button esri-interactive esri-icon-measure-line"
+                title="Distance Measurement Tool"></button>
+        <button id="area"
+                class="esri-widget--button esri-interactive esri-icon-measure-area"
+                title="Area Measurement Tool"></button>
+        <button id="clear"
+                class="esri-widget--button esri-interactive esri-icon-trash"
+                title="Clear Measurements"></button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/pages/TrangChu/BanDoThamXanhMatNuoc.js"></script>
+}
+

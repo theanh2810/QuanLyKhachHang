@@ -1,0 +1,148 @@
+﻿@page
+@model QuanLyCayXanh.Pages.TrangChu.DanhMucModel
+<div class="tintuc-cayxanh">
+    <div class="container-new1">
+        <div class="view-new-home viewdanhmuc">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-9 groupQuanLy">
+                        <div class="titlePage">
+                            <span class="TrangChu title-layout">Tin tức</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 filterNews">
+                        @*<div class="tintuc-filter">
+                            <div class="inputfilter">
+                                <input type="text" id="TimKiemTinTuc" placeholder="Từ khóa" class="form-control" />
+                                <button type="button" class="btn btn-filterInput" data-toggle="modal" id="FilterTinTuc"><span class="material-symbols-rounded">search</span></button>
+                            </div>
+                            <div class="group-button-action btn-all-new">
+                                <button type="button" class="btn btn-primary" data-toggle="modal" id="FilterAllTinTuc">Tất cả</button>
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="quanly-new">
+                    <div class="col-ctnews">
+                        <div class="contentNews">
+                            <div id="data-container"></div>
+                        </div>
+                    </div>
+                    <div class="col-cmnews">
+                        <div class="chuyenMucNews">
+                            <div class="titleChuyenMuc">Thông tin cảnh quan</div>
+                            @*<a href="/TrangChu/TinTuc" class="titleChuyenMuc">
+                                Chuyên mục
+                            </a>*@
+                                <div class="rightMenuNews" id="chuyen-muc-tin-tuc">
+                                </div>
+                  
+                            @*<a href="/TrangChu/DanhMuc" class="">
+                                Danh mục cây xanh
+                            </a>
+                                <div class="rightMenuNews" id="chuyen-muc-cay-xanh">
+                                </div>*@
+                        </div>
+                        <div class="view-docnhieunhat">
+                            <div class="title-docnhieunhat">Đọc nhiều nhất</div>
+                            <div id="render-baidocnhieunhat">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="pageNews" id="demo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Detail-->
+<div class="modal fade" id="modalCayCamTrongDetail" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialogDN" role="document">
+        <div class="modal-content modal-contentDN modalDetail">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Chi tiết cây cấm trồng</h5>
+                <input type="hidden" class="form-control" id="hoatDongDetailOld">
+                <input type="hidden" class="form-control" id="idhoatDongDetail">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="tenTapChiAdd" class="editor-label">Tên cây:</label>
+                                <label type="text" class="titleDetail w-100" id="tenCayDetail" maxlength="300" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nhaXuatBanAdd" class="editor-label">
+                                    Tên khoa học:<span class="red-text"></span>
+                                </label>
+                                <label type="text" class="titleDetail w-100" id="tenKhoaHocDetail"
+                                       maxlength="500" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="nhaXuatBanAdd" class="editor-label">
+                                    Họ thực vật:<span class="red-text"></span>
+                                </label>
+                                <label type="text" class="titleDetail w-100" id="hoThucVatDetail" maxlength="500" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nhaXuatBanAdd" class="editor-label">
+                                    Loại cây:<span class="red-text"></span>
+                                </label>
+                                <label type="text" class="titleDetail w-100" id="loaiCayDetail" maxlength="500" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="nhaXuatBanAdd" class="editor-label">
+                                    Mô tả:<span class="red-text"></span>
+                                </label>
+                                <label type="text" class="titleDetail w-100" id="moTaDetail" maxlength="500" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal"
+                            id="btn-huy-hoatDongDetail">
+                        Hủy bỏ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/pages/TrangChu/DanhMuc.js"></script>
+    <script>const ID = "@ViewBag.ID"</script>
+    <script>const Url = "@Url.Action("ChuyenTrangTinTuc","Home")"</script>
+    <script>const Url1 = "@Url.Action("ChuyenTrangCayXanhTrangChu","Home")"</script>
+    <script>
+        $(function () {
+            var url = window.location.pathname;
+            console.log(url)
+            if (url != "") {
+                $('.groupbgMenu').addClass('custom-menu')
+                $('.groupbgMenu').find('.change-container').removeClass('container').removeClass('container-new').addClass('container-new1');
+            }
+        });
+    </script>
+}

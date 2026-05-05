@@ -1,0 +1,341 @@
+﻿@page
+@model QuanLyKhachHang.Pages.ThongKe.IndexModel
+@{
+}
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Thống kê</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-dashboard form-dashboard-thongke">
+        <div class="row">
+            <div class="col-md-3">
+                <a href="/KhachHang" class="item-dashboard">
+                    <span class="tt-KhachHang">Khách hàng</span>
+                    <div class="gr-title-ttkh">
+                        <div id="dashboard_KH" class="name-ttkh"></div>
+                        <div class="cus-icon icon-people icon-thongke fluent-ui fluent-ui-filled"></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/HopDong" class="item-dashboard">
+                    <span class="tt-KhachHang">Hợp đồng</span>
+                    <div class="gr-title-ttkh">
+                        <span id="dashboard_HĐ" class="name-ttkh"></span>
+                        <span class="cus-icon icon-clipboard icon-thongke fluent-ui fluent-ui-filled"></span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/DanhMuc/SanPhamDichVu" class="item-dashboard">
+                    <span class="tt-KhachHang">Sản phẩm/Dịch vụ</span>
+                    <div class="gr-title-ttkh">
+                        <span id="dashboard_SPDV" class="name-ttkh"></span>
+                        <span class="cus-icon icon-person-sp icon-thongke fluent-ui fluent-ui-filled"></span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a class="item-dashboard">
+                    <span class="tt-KhachHang">Doanh thu</span>
+                    <div class="gr-title-ttkh">
+                        <span id="dashboard_DT" class="name-ttkh"></span>
+                        <span class="cus-icon icon-wrench icon-thongke fluent-ui fluent-ui-filled"></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="row">
+            <div id="col-fillter" class="form-group col-md-3">
+                <div class="select-khachHang">
+                    <label class="editor-label">Tiêu chí thống kê</label>
+                    <select id="selectStandard" class="form-control">
+                        <option value="1">Hợp đồng</option>
+                        <option value="2">Khách hàng</option>
+                        <option value="3">Sản phẩm/Dịch vụ</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group col-md-3" id="selectOne">
+                <label class="editor-label" for="listContact">Loại hợp đồng</label>
+                <select id="listContact" class="form-control"></select>
+            </div>
+            <div class="form-group col-md-3" id="selectSeven">
+                <label class="editor-label" for="listValueCustomer">Khách hàng</label>
+                <select id="listValueCustomer" class="form-control"></select>
+            </div>
+            <div class="form-group col-md-3" id="selectThree">
+                <label class="editor-label" for="listPersonCharge">Người phụ trách</label>
+                <select id="listPersonCharge" class="form-control"></select>
+            </div>
+            <div class="form-group col-md-3" id="selectFour">
+                <label class="editor-label" for="listStatusContact">Trạng thái hợp đồng</label>
+                <select id="listStatusContact" class="form-control"></select>
+            </div>
+            <div id="selectFive" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="listCustomer">Nhóm khách hàng</label>
+                <select id="listCustomer" class="form-control"></select>
+            </div>
+            <div id="selectSix" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="listGroupProduct">Nhóm sản phẩm/dịch vụ</label>
+                <select id="listGroupProduct" class="form-control"></select>
+            </div>
+            <div id="selectNine" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="totalMoneyOfCustomer">Doanh thu</label>
+                <select id="totalMoneyOfCustomer" class="form-control">
+                    <option value="" disabled selected>Chọn</option>
+                    <option value="0">Chưa có doanh thu</option>
+                    <option value="1">Dưới 100 triệu đồng</option>
+                    <option value="2">Từ 100 triệu đồng và dưới 500 triệu đồng</option>
+                    <option value="3">Từ 500 triệu đồng và dưới 1 tỷ đồng</option>
+                    <option value="4">Từ 1 tỷ đồng</option>
+                </select>
+            </div>
+            <div id="selectTen" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="amountOwed">Số tiền còn nợ</label>
+                <select id="amountOwed" class="form-control">
+                    <option value="" disabled selected>Chọn</option>
+                    <option value="0">Không có số tiền nợ</option>
+                    <option value="1">Dưới 100 triệu đồng</option>
+                    <option value="2">Từ 100 triệu đồng và dưới 500 triệu đồng</option>
+                    <option value="3">Từ 500 triệu đồng và dưới 1 tỷ đồng</option>
+                    <option value="4">Từ 1 tỷ đồng</option>
+                </select>
+            </div>
+            <div id="selectThirdteen" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="totalMoneyOfProduct">Tổng doanh thu</label>
+                <select id="totalMoneyOfProduct" class="form-control">
+                    <option value="" disabled selected>Chọn</option>
+                    <option value="0">Chưa có doanh thu</option>
+                    <option value="1">Dưới 100 triệu đồng</option>
+                    <option value="2">Từ 100 triệu đồng và dưới 500 triệu đồng</option>
+                    <option value="3">Từ 500 triệu đồng và dưới 1 tỷ đồng</option>
+                    <option value="4">Từ 1 tỷ đồng</option>
+                </select>
+            </div>
+            <div id="selectFiveteen" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="amountContact">Số lượng hợp đồng/khách hàng</label>
+                <select id="amountContact" class="form-control">
+                    <option value="" disabled selected>Chọn</option>
+                    <option value="0">Chưa có hợp đồng/khách hàng</option>
+                    <option value="1">Dưới 5 hợp đồng/khách hàng</option>
+                    <option value="2">Từ 5 đến 10 hợp đồng/khách hàng</option>
+                    <option value="3">Từ 10 đến 15 hợp đồng/khách hàng</option>
+                    <option value="4">Từ 15 hợp đồng khách hàng</option>
+                </select>
+            </div>
+            <div class="form-group col-md-3" id="selectTwo">
+                <label class="editor-label" for="listValueContact">Giá trị hợp đồng</label>
+                <select id="listValueContact" class="form-control">
+                    <option value="" disabled selected>Chọn</option>
+                    <option value="1">Dưới 100 triệu đồng</option>
+                    <option value="2">Từ 100 triệu đồng và dưới 500 triệu đồng</option>
+                    <option value="3">Từ 500 triệu đồng đến 1 tỷ đồng</option>
+                    <option value="4">Từ 1 tỷ đồng đến 2 tỷ đồng</option>
+                    <option value="5">Trên 2 tỷ đồng</option>
+                </select>
+            </div>
+            
+            @*  <div class="col-md-3" id="selectEight">
+            <label class="editor-label" for="list-money">Số tiền tạm ứng</label>
+            <select id="list-money" class="form-control">
+            <option value="" disabled selected>Chọn</option>
+            <option value="1">Dưới 50 triệu đồng</option>
+            <option value="2">Từ 50 triệu đồng đến 100 triệu đồng</option>
+            <option value="3">Trên 100 triệu đồng</option>
+            </select>
+            </div>*@
+            <div id="selectEleven" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="listProductOfCustomer">Số lượng SP/DV đang xúc tiến</label>
+                <select id="listProductOfCustomer" class="form-control">
+                    <option value="" disabled selected>Chọn</option>
+                    <option value="0">Chưa có SP/DV</option>
+                    <option value="1">Dưới 5 SP/DV</option>
+                    <option value="2">Từ 5 đến 10 SP/DV</option>
+                    <option value="3">Từ 10 đến 15 SP/DV</option>
+                    <option value="4">Từ 15 SP/DV</option>
+                </select>
+            </div>
+            <div id="selectTwelve" class="form-group col-md-3 d-none">
+                <label class="editor-label" for="listContactOfCustomer">Số lượng hợp đồng đã ký</label>
+                <select id="listContactOfCustomer" class="form-control">
+                    <option value="" disabled selected>Chọn</option>
+                    <option value="0">Chưa có hợp đồng</option>
+                    <option value="1">Dưới 5 hợp đồng</option>
+                    <option value="2">Từ 5 đến 10 hợp đồng</option>
+                    <option value="3">Từ 10 đến 15 hợp đồng</option>
+                    <option value="4">Từ 15 hợp đồng</option>
+                </select>
+            </div>
+           @*  <div class="form-group col-md-3" id="selectFourteen">
+                <label class="editor-label" for="timeCreateContactFrom">Thời gian phát sinh hợp đồng</label>
+                <div class="input-group date datetimeMM">
+                    <input type="text" class="form-control" placeholder="MM/yyyy" id="timeCreateContact" autocomplete="off">
+                    <div class="input-group-addon input-group-append">s
+                        <div class="input-group-text">
+                            <i class="icon icon-ic_fluent_calendar_24_regular icon-calendar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div> *@
+            <div class="form-group col-md-6" id="selectFourteen">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="editor-label" for="timeCreateContactFrom">Thời gian phát sinh hợp đồng</label>
+                        <div class="input-group date datetimeMM">
+                            <input type="text" class="form-control" placeholder="MM/yyyy" id="timeCreateContact" autocomplete="off">
+                            <div class="input-group-addon input-group-append">
+                                <div class="input-group-text">
+                                    <i class="icon icon-ic_fluent_calendar_24_regular icon-calendar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="editor-label" for="timeCreateContactTo">Đến ngày</label>
+                        <div class="input-group date datetimeMM">
+                            <input type="text" class="form-control" placeholder="MM/yyyy" id="timeCreateContactTo" autocomplete="off">
+                            <div class="input-group-addon input-group-append">
+                                <div class="input-group-text">
+                                    <i class="icon icon-ic_fluent_calendar_24_regular icon-calendar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group col-md-6 d-none" id="selectSixteen">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="editor-label" for="fromDate">Thời gian từ ngày</label>
+                        <div class="input-group date datetimeLX">
+                            <input type="text" class="form-control" placeholder="dd/MM/yyyy" id="fromDate" autocomplete="off">
+                            <div class="input-group-addon input-group-append">
+                                <div class="input-group-text">
+                                    <i class="icon icon-ic_fluent_calendar_24_regular icon-calendar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="editor-label" for="toDate">Đến ngày</label>
+                        <div class="input-group date datetimeLX">
+                            <input type="text" class="form-control" placeholder="dd/MM/yyyy" id="toDate" autocomplete="off">
+                            <div class="input-group-addon input-group-append">
+                                <div class="input-group-text">
+                                    <i class="icon icon-ic_fluent_calendar_24_regular icon-calendar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="selectSeventeen" class="form-group col-md-3">
+                <label class="editor-label" for="listProduct">Sản phẩm/ Dịch vụ</label>
+                <select id="listProduct" class="form-control">
+                </select>
+            </div>
+        </div>
+        <div class="form-group group-button-action">
+            <button type="button" class="btn btn-primary" data-toggle="modal" id="btn-filter">Lọc</button>
+            <button type="button" class="btn btn-outline-primary" data-toggle="modal" id="btn-all">Tất cả</button>
+            <button type="button" class="btn btn-DongBo" data-toggle="modal" id="btnExportExcel">Xuất excel</button>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-groupService" id="grid-Contact">
+            <div class="titleTable area-button">
+                <div class="filter-datatable-contact">
+                    <div class="tt-KhachHang titleStatistical"></div>
+                </div>
+                <div class="text-right">
+                    <div class="title-count">Tổng: <span id="countContact" class="number-count"></span> hợp đồng</div>
+                    <div class="title-count">Doanh thu: <span id="countDoanhThu" class="number-count"></span> đồng</div>
+                </div>
+            </div>
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-Contact" class="table-border row-border compact dataTable data-tableCustom table-sorting" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên hợp đồng</th>
+                            <th>Loại hợp đồng</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày tạo HĐ</th>
+                            <th>Thời hạn HĐ</th>
+                            <th>Người phụ trách</th>
+                            <th>Trạng thái</th>
+                            <th>Tổng giá trị hợp đồng (VND)</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-groupService d-none" id="grid-Customer">
+            <div class="titleTable area-button">
+                <div class="filter-datatable-customer">
+                    <div class="tt-KhachHang titleStatistical"></div>
+                </div>
+                <div class="text-right">
+                    <div>
+                        <div>Tổng: <span id="countCustomer" class="number-count"></span> khách hàng</div>
+                    </div>
+                </div>
+            </div>
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-Customer" class="table-border row-border compact dataTable data-tableCustom table-sorting" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên khách hàng</th>
+                            <th>Nhóm khách hàng</th>
+                            <th>Số lượng SPDV xúc tiến</th>
+                            <th>Số lượng hợp đồng đã ký</th>
+                            <th>Doanh thu (VND)</th>
+                            <th>Số tiền còn nợ (VND)</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+        <div class="table-tree-wrapper table-pagination-outside table-groupService d-none" id="grid-Product">
+            <div class="titleTable area-button">
+                <div class="filter-datatable-Product">
+                    <div class="tt-KhachHang titleStatistical"></div>
+                </div>
+                <div class="text-right">
+                    <div>
+                        <div>Tổng: <span id="countProduct" class="number-count"></span> sản phẩm/dịch vụ</div>
+                    </div>
+                </div>
+            </div>
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-Product" class="table-border row-border compact dataTable data-tableCustom table-sorting" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên sản phẩm/dịch vụ</th>
+                            <th>Nhóm sản phẩm/dịch vụ</th>
+                            <th>Số lượng khách hàng</th>
+                            <th>Số lượng hợp đồng</th>
+                            <th>Doanh thu (VND)</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const urlDetails = '@Url.Action("ChiTietHopDong1","HopDong")';
+        const urlDetailKH = '@Url.Action("ThongTinKhachHang","KhachHang")';
+        const ItemId = '@ViewBag.makhach';
+    </script>
+    <script src="~/pages/ThongKe/Index.js"></script>
+}

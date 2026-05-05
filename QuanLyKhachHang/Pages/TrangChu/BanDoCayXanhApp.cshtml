@@ -1,0 +1,283 @@
+﻿@page
+@model QuanLyCayXanh.Pages.TrangChu.BanDoCayXanhAppModel
+<div id="popup-menuleft" class="show_sidemenu toggle-display">
+    <div class="title-back class-map">
+        <span class="title-timkiem" style="cursor: pointer" id="pa-sidebar-header">
+            <img src="~/lib/images/arrow_left_alt.svg" />Lớp bản đồ</span>
+        <div id="pa-sidebar" class="m-custom-group">
+            <div class="row" id="pa-content">
+            </div>
+        </div>
+    </div>
+    <div class="nav-tabsTuyenCay nav-tab-home">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link  nav-link-tab1 active" id="id-tab-1" data-bs-toggle="tab" href="#id-tabpane-1" role="tab" aria-controls="id-tabpane-1" aria-selected="true">Lớp bản đồ</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link nav-link-tab2" id="id-tab-2" data-bs-toggle="tab" href="#id-tabpane-2" role="tab" aria-controls="id-tabpane-2" aria-selected="false">Thuộc tính</a>
+            </li>
+        </ul>
+    </div>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="id-tabpane-1" role="tabpanel" aria-labelledby="id-tab-1">
+            <div class="dropdown dropdown-1">
+                <div class="menuLop">
+                    <div class="ban-do-nen">
+                        <img src="~/lib/images/layers.svg" />
+                    </div>
+                    <div id="dropdown1" class="dropdown-toggleHome" type="button" data-bs-toggle="dropdown" aria-expanded="false">Bản đồ nền</div>
+                </div>
+                <ul class="d-block radioCustom" id="dropdown-menu1">
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="radio" id="arcgis-streets" name="fav_language" checked="true" value="arcgis-streets">
+                            <label for="arcgis-streets">Đường phố</label>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="radio" id="arcgis-topographic" name="fav_language" value="arcgis-topographic">
+                            <label for="arcgis-topographic">Địa hình</label>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="radio" id="satellite" name="fav_language" value="satellite">
+                            <label for="satellite">Vệ tinh </label>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            @* <div class="dropdown dropdown-2">
+                <div class="menuLop">
+                    <div class="lop-chuyen-de">
+                        <img src="~/lib/images/map.svg" />
+                    </div>
+                    <div id="dropdown2" class="dropdown-toggleHome" type="button" data-bs-toggle="dropdown" aria-expanded="false">Lớp chuyên đề</div>
+                </div>
+
+                <ul class="d-block radioCustom" id="dropdown-menu2">
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="checkbox" id="html" name="fav_language" checked="true" value="0">
+                            <label for="html">Bản đồ cây xanh</label>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="checkbox" id="html1" name="fav_language" checked="true" value="1">
+                            <label for="html1">Công viên, vườn hoa</label>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="dropdown dropdown-3">
+                <div class="menuLop">
+                    <div class="duongkinh-than">
+                        <img src="~/lib/images/forest.svg" />
+                    </div>
+                    <div id="dropdown3" class="dropdown-toggleHome" type="button" data-bs-toggle="dropdown" aria-expanded="false">Đường kính thân</div>
+                </div>
+                <ul class="d-block radioCustom" id="dropdown-menu3">
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="checkbox" id="html" name="fav_language1" checked="true" value="1">
+                            <label for="html">Cây loại 1: ĐK thân &lt;=20 cm</label>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="checkbox" id="html" name="fav_language1" checked="true" value="2">
+                            <label for="html">Cây loại 2: ĐK thân 20-50 cm</label>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item">
+                            <input type="checkbox" id="html" name="fav_language1" checked="true" value="3">
+                            <label for="html">Cây loại 3: Đk thân &gt;50 cm</label>
+                        </a>
+                    </li>
+                </ul>
+            </div> *@
+        </div>
+        <div class="tab-pane fade" id="id-tabpane-2" role="tabpanel" aria-labelledby="id-tab-2">
+            <div id="chitiet"></div>
+        </div>
+    </div>
+</div>
+
+
+@*<div id="filter-sidebar" class="m-custom-group"></div>*@
+
+<div id="filter-slider" class="map-sidebar toggle-display">
+    <div class="title-back">
+        <span class="title-timkiem" style="cursor: pointer" id="pa-sidebar-header"><img src="~/lib/images/arrow_left_alt.svg" />Tìm kiếm</span>
+        <div id="pa-sidebar" class="m-custom-group">
+            <div class="row" id="pa-content">
+            </div>
+        </div>
+    </div>
+    <div class="body-search">
+        <div class="form-group">
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="d-block">Tìm kiếm</label>
+                    <input type="text" class="form-control" id="search-input">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="d-block">Loại tìm kiếm</label>
+                    <select class="form-control" id="filter-type-slt" tabindex="-1" aria-hidden="true">
+                        <option value="nc" selected="">Tìm kiếm nâng cao</option>
+                        <option value="xq">Tìm kiếm xung quanh</option>
+                    </select>
+                </div>
+                @* <div class="col-md-6">
+                    <label class="d-block">Loại</label>
+                    <select id="timkiem" class="form-control">
+                        <option value="cayxanh">Cây Xanh</option>
+                        <option value="thamxanh">Thảm Xanh</option>
+                        <option value="matnuoc">Mặt nước</option>
+                    </select>
+                </div> *@
+             @*    <div class="col-md-6">
+                    <label class="editor-label">Lớp chuyên đề<span class="red-text"></span></label>
+                    <select id="lopchuyende" class="form-control">
+                        <option value="">Chọn</option>
+                        <option value="1">Cây Xanh</option>
+                        <option value="2">Thảm Xanh</option>
+                        <option value="3">Mặt Nước</option>
+                    </select>
+                </div> *@
+            </div>
+        </div>
+
+        <div class="form-group" id="adv-filter-content">
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="d-block">Tuyến đường</label>
+                    <select id="tuyenDuongAdd" class="form-control">
+                        <option value="">Chọn</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="editor-label">Thảm xanh<span class="red-text"></span></label>
+                    <select id="thamxanh" class="form-control">
+                        <option value="">Chọn</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 khuditich">
+                    <label class="d-block">Khu di tích</label>
+                    <select id="khudiTichAdd" class="form-control">
+                        <option value="">Chọn</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group d-none" id="adv-filter-content1">
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="d-block">Khu di tích</label>
+                    <select id="khudiTichAdd1" class="form-control">
+                        <option value="">Chọn</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="editor-label">Loại thảm xanh<span class="red-text"></span></label>
+                    <select id="loaithamxanh" class="form-control">
+                        <option value="">Chọn</option>
+                        <option value="2">Thảm xanh</option>
+                        <option value="3">Rừng</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label>Tìm kiếm</label>
+                    <input type="text" class="form-control" id="tenthamxanh">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group d-none" id="adv-filter-content2">
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="d-block">Khu di tích</label>
+                    <select id="khudiTichAdd2" class="form-control">
+                        <option value="">Chọn</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label>Tìm kiếm</label>
+                    <input type="text" class="form-control" id="tenmatnuoc">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group d-none" id="adv-filter-xq-content">
+            <div class="row">
+                @*<div class="col-md-4">
+                    <label class="editor-label">Lớp chuyên đề<span class="red-text"></span></label>
+                    <select id="lopchuyende" class="form-control">
+                        <option value="">Chọn</option>
+                        <option value="1">Cây Xanh</option>
+                        <option value="2">Thảm Xanh</option>
+                        <option value="3">Mặt Nước</option>
+                    </select>
+                </div> *@
+                <div class="col-md-4">
+                    <label>Bán kính tìm kiếm <span id="displayRadiusUnit">(m)</span></label>
+                    <input type="number" class="form-control" value="100" min="10" max="5000" id="bk-input">
+                </div>
+            </div>
+        </div>
+        <div class="group-button-action gr-btn-home">
+            <button type="button" class="btn btn-outline-primary" id="filter-cancel-btn">Hủy</button>
+            <button type="button" class="btn btn-primary m-primary-color btn-min-width" id="filter-btn">Tìm kiếm</button>
+        </div>
+    </div>
+    <div id="result-slider" class="search-results">
+        <div class="custom-search-results">
+            <h5 class="card-title loai-hinh-title toggle-display" style="cursor: pointer" id="result-sidebar-header">Kết quả tìm kiếm</h5>
+            <div class="">
+                <div id="result-sidebar" class="m-custom-group">
+                    <div class="result-content" id="result-content">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="view-map map-cayxanh">
+    <div id="viewDiv">
+        <div id="routerdesc"></div>
+         <div id="toolbarDiv" class="esri-component esri-widget">
+    @*     <button id="distance"
+        class="esri-widget--button esri-interactive esri-icon-measure-line"
+        title="Distance Measurement Tool"></button>
+        <button id="area"
+        class="esri-widget--button esri-interactive esri-icon-measure-area"
+        title="Area Measurement Tool"></button>
+        <button id="clear"
+        class="esri-widget--button esri-interactive esri-icon-trash"
+        title="Clear Measurements"></button> *@
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/pages/TrangChu/BanDoCayXanhApp.js"></script>
+
+}

@@ -1,0 +1,369 @@
+﻿@page
+@using Domain;
+@model QuanLyKhachHang.Pages.KhachHang.KhachHang.IndexModel
+@*<h1>@Model.Message</h1>*@
+<div class="cus-form-general">
+    <div class="titleTable">
+        <div class="groupQuanLy">
+            <div class="titlePage">
+                <span class="TrangChu title-layout">Quản lý khách hàng</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-general">
+        <div class="titleTable area-button">
+            <div class="filter-datatable">
+            </div>
+            <div class="text-right">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-success" data-toggle="modal" id="ThemKhachHang">Thêm mới</button>
+                </div>
+            </div>
+        </div>
+        @if (ViewData["NhomKhachHangList"] != null)
+        {
+            var nhomKhachHangList = ViewData["NhomKhachHangList"] as List<QLKH_NhomKhachHang>;
+            var filterNhomKhachHangSuDung = nhomKhachHangList.Where(nhom => nhom.SuDung == true).ToList();
+            <div class="custom-nav-tab">
+                <div class="item-nav-tab classbtnnhomkhachhang" data-value="btnnhomkhachhang-0">
+                    <div class="classbtnnhomkhachhang">Tất cả</div>
+                    <div class="cout-khachHang" id="soluongtuongung-0"></div>
+                </div>
+                @foreach (var nhomKhachHang in filterNhomKhachHangSuDung)
+                {
+                    <div class="item-nav-tab classbtnnhomkhachhang" data-value="btnnhomkhachhang-@nhomKhachHang.MaNhom">
+                        <div class="classbtnnhomkhachhang">@nhomKhachHang.TenNhom</div>
+                        <div class="cout-khachHang" id="soluongtuongung-@nhomKhachHang.MaNhom"></div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Error: @ViewData["ErrorMessage"]</p>
+            <!-- Xử lý thông báo lỗi nếu có -->
+        }
+        <div class="table-tree-wrapper table-pagination-outside table-KhachHang">
+            <div style="width:100%; margin:0 auto;">
+                <table id="dataTable-KhachHang" class="table-border row-border compact dataTable data-tableCustom tableCayXanh-border" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Stt</th>
+                            <th>Tên khách hàng</th>
+                            <th>Thông tin liên hệ</th>
+                            <th>Người đại diện</th>
+                            <th>Chức vụ</th>
+                            <th>Số lượng HĐ</th>
+                            <th>Số lượng SPDV xúc tiến</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            <div id="page-record" class="page-record-custom"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Detail-->
+<div class="modal fade" id="modalDetailKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content modalDetail">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Chi tiết khách hàng</h5>
+                <input type="hidden" class="form-control" id="hoatDongDetailOld">
+                <input type="hidden" class="form-control" id="idhoatDongDetail">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd" class="editViewDetail">
+                    <div class="content-tree">
+                        <div class="text-detail">
+                            <label for="tenTapChiAdd" class="editor-label">Loại sâu bệnh:</label>
+                            <label type="text" class="titleDetail w-100" id="quanLyLoaiSauBenhDetail" maxlength="300" />
+                        </div>
+                        <div class="text-detail">
+                            <label for="nhaXuatBanAdd" class="editor-label">Ngày ghi nhận:</label>
+                            <label type="text" class="titleDetail w-100" id="ngayGhiNhanDetail" maxlength="500" />
+                        </div>
+                        <div class="text-detail">
+                            <label for="nhaXuatBanAdd" class="editor-label">Tên cây:</label>
+                            <label type="text" class="titleDetail w-100" id="tenCayDetail" maxlength="500" />
+                        </div>
+                        <div class="text-detail">
+                            <label for="nhaXuatBanAdd" class="editor-label">Trạng thái:</label>
+                            <div id="trangThaicay"></div>
+                            @*<input type="radio" id="trangThaiDetailTrue" name="fav_language" value="1" disabled>
+                            <label for="trangThaiDetailTrue">Sâu bệnh</label>
+                            <input type="radio" id="trangThaiDetailFalse" name="fav_language" value="0" disabled>
+                            <label for="trangThaiDetailFalse">Không sâu bệnh</label>*@
+                        </div>
+                    </div>
+                    <div class="">
+                        <label for="nhaXuatBanAdd" class="editor-label">Mô tả:</label>
+                        <label type="text" class="titleDetail w-100" id="moTaQuanLySauBenhDetail" maxlength="500" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btn-huy-hoatDongDetail">Hủy bỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal add-->
+<div class="modal fade" id="modalAddKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialogHD" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Thêm mới khách hàng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="tenTapChiAdd" class="editor-label">Tên khách hàng<span class="red-text"> *</span></label>
+                                <input type="text" class="form-control" id="TenKhachHangAdd" maxlength="200" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Nhóm khách hàng<span class="red-text"> *</span></label>
+                                <select id="NhomKhachHangAdd" class="form-control">
+                                    <option value="">Chọn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Số điện thoại<span class="red-text"> *</span></label>
+                                <input type="text" class="form-control" id="SoDienThoaiAdd" maxlength="30" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Hộp thư</label>
+                                <input type="text" class="form-control" id="HopThuAdd" maxlength="100" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="nhaXuatBanAdd" class="editor-label">Giới thiệu</label>
+                        <textarea type="text" class="form-control" id="GioiThieuAdd" maxlength="4000"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="nhaXuatBanAdd" class="editor-label">Địa chỉ</label>
+                                <input type="text" class="form-control" id="DiaChiAdd" maxlength="100" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Quốc gia</label>
+                                <select id="QuocGiaAdd" class="form-control">
+                                    <option value="">Chọn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="tenTapChiAdd" class="editor-label">Tỉnh/Thành phố</label>
+                                <select id="TinhAdd" class="form-control">
+                                    <option value="">Chọn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Trang chủ</label>
+                                <input type="text" class="form-control" id="TrangChuAdd" maxlength="100" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Mã số thuế</label>
+                                <input type="text" class="form-control" id="MaSoThueAdd" maxlength="20" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Số tài khoản</label>
+                                <input type="text" class="form-control" id="SoTaiKhoanAdd" maxlength="20" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Nơi mở tài khoản</label>
+                                <input type="text" class="form-control" id="NoiMoTaiKhoanAdd" maxlength="100" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Người đại diện</label>
+                                <input type="text" class="form-control" id="NguoiDaiDienAdd" maxlength="50" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Chức vụ</label>
+                                <input type="text" class="form-control" id="ChucVuAdd" maxlength="50" />
+                            </div>
+                        </div>
+                    </div>                    
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btnHuyThemMoiLichSuSauBenh">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btn-save-khachhang">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Modal update-->
+<div class="modal fade" id="modalUpdateKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialogHD" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="loai-hinh-title" id="modalLabelAdd">Chỉnh sửa khách hàng</h5>
+                <input type="hidden" class="form-control" id="id-modal-edit">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div role="form" id="formXeAdd" class="editViewDetail">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="tenTapChiAdd" class="editor-label">Tên khách hàng<span class="red-text"> *</span></label>
+                                <input type="text" class="form-control" id="TenKhachHangEdit" maxlength="200" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Nhóm khách hàng<span class="red-text">*</span></label>
+                                <select id="NhomKhachHangEdit" class="form-control">
+                                    <option value="">Chọn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Số điện thoại</label>
+                                <input type="number" class="form-control" id="SoDienThoaiEdit" maxlength="30" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Hộp thư</label>
+                                <input type="text" class="form-control" id="HopThuEdit" maxlength="100" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="nhaXuatBanAdd" class="editor-label">Giới thiệu</label>
+                        <textarea type="text" class="form-control" id="GioiThieuEdit" maxlength="4000"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="nhaXuatBanAdd" class="editor-label">Địa chỉ</label>
+                                <input type="text" class="form-control" id="DiaChiEdit" maxlength="100" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Quốc gia</label>
+                                <select id="QuocGiaEdit" class="form-control">
+                                    <option value="">Chọn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="tenTapChiAdd" class="editor-label">Tỉnh/Thành phố</label>
+                                <select id="TinhEdit" class="form-control">
+                                    <option value="">Chọn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Trang chủ</label>
+                                <input type="text" class="form-control" id="TrangChuEdit" maxlength="100" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Mã số thuế</label>
+                                <input type="text" class="form-control" id="MaSoThueEdit" maxlength="20" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Số tài khoản</label>
+                                <input type="text" class="form-control" id="SoTaiKhoanEdit" maxlength="20" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Nơi mở tài khoản</label>
+                                <input type="text" class="form-control" id="NoiMoTaiKhoanEdit" maxlength="100" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Người đại diện</label>
+                                <input type="text" class="form-control" id="NguoiDaiDienEdit" maxlength="50" />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Chức vụ</label>
+                                <input type="text" class="form-control" id="ChucVuEdit" maxlength="50" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Ngày cập nhật</label>
+                                <input type="text" class="form-control" id="NgayCapNhatEdit" disabled />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Người cập nhật</label>
+                                <input type="text" class="form-control" id="NguoiCapNhatEdit" disabled />
+                            </div>
+                            <div class="col-md-3">
+                                <label for="nhaXuatBanAdd" class="editor-label">Ngày tạo</label>
+                                <input type="text" class="form-control" id="NgayTaoEdit" disabled />
+                            </div>
+                            <div class="col-md-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-close-form btn-outline-primary" data-bs-dismiss="modal" id="btn-huy-danhMucConUpdate">Hủy bỏ</button>
+                    <button type="button" class="btn btn-submit-form btn-primary" id="btn-save-edit">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Delete-->
+<div class="modal fade" id="modalDeleteKhachHang" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-delete">
+            <div class="modal-header">
+                <button type="button" class="btn-close d-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="warning" role="form">
+                    <div class="modal-icon-delete">
+                        <i class="icon icon-ic_fluent_delete_24_regular"></i>
+                    </div>
+                    <input type="hidden" class="form-control" id="idKhachHangDelete">
+                    <div class="notiDelDn">Bạn có chắc chắn muốn xóa khách hàng này</div>
+                    <h6 class="titleDnDelete" id="titleDel"></h6>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="group-button-action">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" id="deleteKhachHang" class="btn btn-unsetwidth btn-danger text-white">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        const urlDetails = '@Url.Action("ThongTinKhachHang","KhachHang")';
+        const ItemId = '@ViewBag.makhach';
+    </script>
+    <script src="~/pages/khachhang/khachhang/index.js"></script>
+}
